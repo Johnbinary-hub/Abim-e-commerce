@@ -1,0 +1,19 @@
+  <div class="slideshow">
+    <img src="saa.jpg" class="active" alt="Phone 1">
+    <img src="red.webp" alt="Phone 2">
+    <img src="ipon.jpg" alt="Phone 3">
+    <img src="saa.jpg" alt="Phone 4">
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll(".slideshow img");
+    let current = 0;
+
+    function showNextSlide() {
+      slides[current].classList.remove("active");
+      current = (current + 1) % slides.length;
+      slides[current].classList.add("active");
+    }
+
+    setInterval(showNextSlide, 3000); // Change every 3 seconds
+  </script>

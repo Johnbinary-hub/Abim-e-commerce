@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="icon" href="abim logo.jpeg" type="image/png">
+  <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+  <a href="index.html">BACK TO HOME</a>
+  <div class="contactform">
+    <h1 class="text">Contact Us</h1>
+    <p class="p1">Have questions? Reach out to our support team.</p>
+
+    <input type="text" id="name" placeholder="Your Name" class="input">
+    <input type="email" id="email" placeholder="Your Email" class="input">
+    <textarea id="message" placeholder="Your Message...." class="messageinput"></textarea>
+
+    <button class="btn" id="sendBtn">SEND US A MESSAGE</button>
+  </div>
+
+  <script>
+    document.getElementById("sendBtn").addEventListener("click", function() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const message = document.getElementById("message").value;
+
+      if (!name || !email || !message) {
+        alert("Please fill in all fields before sending.");
+        return;
+      }
+
+      const phoneNumber = "2348064534951"; // ✅ Replace with your WhatsApp number
+      const text = `Hello, my name is ${name}.\nMy email is: ${email}\n\nThe issue is:\n${message}`;
+
+      const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>

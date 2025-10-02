@@ -1,0 +1,498 @@
+*{
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  z-index: 1000;
+}
+
+.navbar .logo {
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  width: 70px;
+  height: 65px;
+  border-radius: 10px;
+}
+
+/* Hamburger menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  height: 3px;
+  width: 25px;
+  background: white;
+  border-radius: 5px;
+}
+
+/* .navbar nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.navbar nav a {
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.navbar nav a:hover {
+  color: red;
+} */
+
+.btn {
+  border: none;
+  background-color: black;
+  color: white;
+  padding: 8px 16px;
+  border: 2px solid white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: red;
+  color: white;
+}
+
+/* Hide nav on mobile by default */
+/* @media (max-width: 768px) {
+  .navbar nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 10px;
+  } */
+  /* .navbar nav.active {
+    display: flex;
+  }
+  .hamburger {
+    display: flex;
+  }
+} */
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(rgba(255, 0, 0, 0.5), rgba(0, 0, 0, 0.4)), 
+              url('pf-s73-pai-99-tong-mockup_2.webp');
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 65vh; 
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  padding: 20px;
+  text-align: center;
+  color: white;
+}
+
+.write1 {
+  font-size: 40px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.write2 {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.btn2 {
+  margin-top: 20px;
+  border: none;
+  background-color: rgba(175, 6, 6, 0.7);
+  color: white;
+  padding: 10px 20px;
+  border: 2px solid white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn2:hover {
+  background-color: red;
+  color: white;
+}
+
+/* Shop Section */
+.shop-section{
+  display: flex;
+  flex-wrap: nowrap; /* keep all in one row */
+  gap: 20px;
+  justify-content: center;
+  background-color: rgba(207, 17, 17, 0.685);
+  padding: 20px;
+}
+
+h2{
+  text-align: center;
+  font-family: 'Gill Sans', 'Gill Sans MT';
+  padding: 30px;
+  font-size: 35px;
+}
+
+.product {
+  border: 1px solid #ccc;
+  padding: 15px;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  color: white;
+  transition: transform 0.3s, box-shadow 0.3s;
+  flex: 0 0 30%; /* fixed 3 in a row across all devices */
+  box-sizing: border-box;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.product img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.add-to-cart {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin-top: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.add-to-cart:hover {
+  background-color: #218838;
+}
+
+/* Blog Section */
+.blog-section{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center; 
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 20px;
+}
+
+.blog1{
+  border: 1px solid #ccc;
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  flex: 0 0 calc(33.333% - 20px);
+  box-sizing: border-box;
+  background-color: rgba(255, 0, 0, 0.6);
+  color: white;
+}
+
+.blog1:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.blogimg {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.read-more{
+  width: 100px;
+  height: 30px;
+  background-color: rgb(218, 30, 30);
+  border: 1px solid white;
+  margin: 10px;
+  color: white;
+  font-family: Cambria, Cochin, Georgia;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.read-more:hover {
+  background-color: red;
+}
+
+/* Contact Section */
+
+/* Force 3 products in a row on all screen sizes */
+@media (max-width: 992px) {
+  .product {
+    flex: 0 0 30%;
+  }
+}
+
+@media (max-width: 600px) {
+  .product {
+    flex: 0 0 30%;
+  }
+  .write1 {
+    font-size: 24px;
+  }
+  .write2 {
+    font-size: 16px;
+  }
+  .hero {
+    height: auto;
+    padding: 40px 20px;
+  }
+}
+.p1{
+  text-align: center;
+  font-size: 20px;
+  text-align: uppercase;
+}
+/* Apply a humane red & black gradient background */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #0d0d0d 40%, #b30000 100%);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar styling */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  z-index: 1000;
+  border-bottom: 2px solid #fff;
+}
+
+.logo {
+  height: 50px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #ff3333; 
+}
+
+.btn {
+  background: #b30000;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: #ff1a1a;
+}
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: #fff;
+  margin: 4px 0;
+  transition: 0.3s;
+}
+/* Services Section */
+.services {
+  text-align: center;
+  padding: 60px 20px;
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.services h2 {
+  font-size: 2.5rem;
+  color: #ff3333;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.service-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.service-card {
+  background: #1a1a1a;
+  padding: 25px;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  color: #fff;
+  margin: 15px 0 10px;
+}
+
+.service-card p {
+  color: #ccc;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(179, 0, 0, 0.6);
+}
+
+/* WhatsApp Button */
+.whatsapp-btn {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 15px 30px;
+  background: #25D366;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.whatsapp-btn:hover {
+  background: #1ebe5d;
+}
+
+
+
+/* a {
+  top: 20px;
+  left: 20px;
+  position: absolute;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+} */
+
+.contactform {
+  width: 90%;             /* use percentage instead of fixed width */
+  max-width: 500px;       /* still keep a max for large screens */
+  margin: auto;
+  text-align: center;
+  padding: 30px;
+  box-shadow: 0 0 10px white;
+  border-radius: 10px;
+  margin-top: 80px;
+  background: rgba(0, 0, 0, 0.5); /* slight background for readability */
+}
+
+.text {
+  color: white;
+  margin-bottom: 10px;
+}
+
+.p1 {
+  color: white;
+  margin-bottom: 20px;
+}
+
+.input,
+.messageinput {
+  display: block;
+  margin: 15px auto;
+  padding: 12px;
+  width: 100%;           /* full width inside the container */
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.input {
+  height: 40px;
+}
+
+.messageinput {
+  height: 120px;
+  resize: none;
+}
+
+.btn1 {
+  padding: 12px 20px;
+  background-color: red;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 15px;
+  margin-top: 10px;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background-color: darkred;
+}
+
+/* 📱 Mobile responsiveness */
+@media (max-width: 600px) {
+  .contactform {
+    padding: 20px;
+    margin-top: 60px;
+  }
+  .input, .messageinput {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .btn {
+    width: 100%;
+  }
+}
+ 

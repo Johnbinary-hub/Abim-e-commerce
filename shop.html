@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abimbest store</title>
+  <link rel="icon" href="abim logo.jpeg" type="image/png">
+  <link rel="stylesheet" href="shop.css">
+  <style>
+    /* Top Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 15px;
+      background: #222;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header img.logo {
+      height: 40px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    /* Cart button */
+    .cart-btn {
+      background: #ff9800;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      border-radius: 5px;
+    }
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 4px;
+    }
+    .hamburger span {
+      width: 22px;
+      height: 2px;
+      background: white;
+    }
+    .nav-links {
+      display: flex;
+      gap: 15px;
+    }
+    .nav-links.active {
+      display: block;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: #333;
+      text-align: center;
+      padding: 10px 0;
+    }
+    .nav-links.active a {
+      display: block;
+      padding: 10px;
+    }
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+    /* Cart drawer */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 350px;
+      height: 100%;
+      background: #fff;
+      border-left: 2px solid #ddd;
+      box-shadow: -3px 0 10px rgba(0,0,0,0.3);
+      padding: 15px;
+      transition: right 0.3s ease;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-drawer.open {
+      right: 0;
+    }
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .cart-drawer ul {
+      list-style: none;
+      padding: 0;
+      flex-grow: 1;
+      overflow-y: auto;
+    }
+    .cart-drawer li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0;
+      font-size: 14px;
+    }
+    .remove-btn {
+      background: red;
+      color: white;
+      border: none;
+      padding: 3px 6px;
+      cursor: pointer;
+      font-size: 12px;
+      border-radius: 4px;
+    }
+    .cart-drawer #checkout {
+      background: green;
+      color: white;
+      padding: 12px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <img src="mimage/logoN.jpeg" alt="logo" class="logo">
+    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+      <span></span><span></span><span></span>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="contact.html">Contact</a>
+      <a href="blog.html">Blog</a>
+      <button id="cart-toggle" class="cart-btn">🛒 Cart</button>
+    </nav>
+  </header>
+
+  <h1 class="product1">OUR GADGETS</h1>
+
+  <!-- Your Original Products -->
+<section id="shop" class="shop-section"> 
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-09%20at%2022.48.33%20(1).jpeg?updatedAt=1757490677308" alt="battery" data-category="batteries">
+      <h3>JBL tuned 10BT</h3>
+      <p>₦8500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-09%20at%2022.48.33.jpeg?updatedAt=1757490678201" alt="clipper">
+      <h3>Rechargeable Kiki clipper</h3>
+      <p>₦19000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-09%20at%2022.48.34%20(1).jpeg?updatedAt=1757490676660" alt="charger type-c">
+      <h3>P9 stereo headset</h3>
+      <p>₦10000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-09%20at%2022.48.34.jpeg?updatedAt=1757490677879" alt="charger type-c">
+      <h3>JBL 7700</h3>
+      <p>₦12500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-09%20at%2022.48.35.jpeg?updatedAt=1757490676585" alt="nokia battery">
+      <h3>120W Micro charger</h3>
+      <p>₦5500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-09%20at%2022.48.36%20(1).jpeg?updatedAt=1757490676133" alt="memory card">
+      <h3>Samsung Led Buds</h3>
+      <p>₦11000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-09%20at%2022.48.36%20(2).jpeg?updatedAt=1757490675789" alt="bluetooth mp3">
+      <h3>Jamax earphones</h3>
+      <p>₦750</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-09%20at%2022.48.36.jpeg?updatedAt=1757490676830" alt="phone">
+      <h3>Itel 5c original batteries</h3>
+      <p>₦3200</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-09%20at%2022.48.37.jpeg?updatedAt=1757490674927" alt="power bank">
+      <h3>cup earphones</h3>
+      <p>₦1200</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-09%20at%2022.48.38%20(2).jpeg?updatedAt=1757490673861" alt="phone">
+      <h3>45W shplus Micro charger</h3>
+      <p>₦4500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-09%20at%2022.48.38.jpeg?updatedAt=1757490674147" alt="bluetooth mp3">
+      <h3>Ultrapods wireless 5.3</h3>
+      <p>₦6900</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-09%20at%2022.48.39%20(1).jpeg?updatedAt=1757490672912" alt="charger iphone">
+      <h3>QC Jbl i12</h3>
+      <p>₦7000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-09%20at%2022.48.39.jpeg?updatedAt=1757490673045" alt="charger type-c">
+      <h3>iphone earphone ios15</h3>
+      <p>₦2200</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-09%20at%2022.48.40%20(1).jpeg?updatedAt=1757490672447" alt="cable">
+      <h3>super Oraimax 6A micro charger</h3>
+      <p>₦3200</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-09%20at%2022.48.41%20(1).jpeg?updatedAt=1757490672014" alt="headset">
+      <h3>45W shplus type-c charger</h3>
+      <p>₦4700</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-09%20at%2022.48.41.jpeg?updatedAt=1757490672054" alt="headset">
+      <h3>shplus 52W micro double fast charger</h3>
+      <p>₦4800</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.02.59%20(1).jpeg?updatedAt=1757490669080" alt="headset">
+      <h3>Mini handheld fan</h3>
+      <p>₦5700</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.02.59.jpeg?updatedAt=1757490669584" alt="bluetooth mp3">
+      <h3>portable electric rechargable fan</h3>
+      <p>₦6500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.03.00%20(1).jpeg?updatedAt=1757490669650" alt="charger type-c">
+      <h3>Ps3 game pad</h3>
+      <p>₦8500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.03.00.jpeg?updatedAt=1757490668335" alt="earphone">
+      <h3>Ps4 game pad </h3>
+      <p>₦15500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.03.01%20(1).jpeg?updatedAt=1757490668193" alt="clipper">
+      <h3>Poolee to iOS original cord</h3>
+      <p>₦2500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.03.01.jpeg?updatedAt=1757490669017" alt="headset">
+      <h3>Original Infinix type-c charger</h3>
+      <p>₦6000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.03.02%20(1).jpeg?updatedAt=1757490667310" alt="battery">
+      <h3>Pro 5s</h3>
+      <p>₦6800</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.03.02.jpeg?updatedAt=1757490668354" alt="memory card">
+      <h3>c to c young master cord</h3>
+      <p>₦3000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.03.03%20(1).jpeg?updatedAt=1757490663212" alt="earphone">
+      <h3>Itel signal 10</h3>
+      <p>₦17000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.03.03.jpeg?updatedAt=1757490664948" alt="rechargeable fan">
+      <h3>Series of pouch available</h3>
+      
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="nimage/headset.jpeg" alt="headset">
+      <h3>Headset (Sony Xb86)</h3>
+      <p>₦13700</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.03.04%20(1).jpeg?updatedAt=1757490663104" alt="headset">
+      <h3>LP V81</h3>
+      <p>₦10500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.03.05%20(1).jpeg?updatedAt=1757490662758" alt="rechargeable fan">
+      <h3>Tv converter+router 2 in 1</h3>
+      <p>₦ 32500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+
+    <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.03.06%20(1).jpeg?updatedAt=1757490662646" alt="card reader">
+      <h3>Htc corded clipper</h3>
+      <p>₦11000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+      <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.03.06.jpeg?updatedAt=1757490662784" alt="card reader">
+      <h3>Classic itel clipper with super good battery</h3>
+      <p>₦19500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.03.07%20(1).jpeg?updatedAt=1757490660722" alt="card reader">
+      <h3>Multipurpose multi-USB adaptor</h3>
+      <p>₦6000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.03.07.jpeg?updatedAt=1757490662760" alt="card reader">
+      <h3>Super fast turbo USB to iOS charger</h3>
+      <p>₦5500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.03.08.jpeg" alt="card reader">
+      <h3>All itel button phones available<h3>
+
+      <button class="add-to-cart">Place your order</button>
+    </div>
+  <div class="product">
+      <img src="https://ik.imagekit.io/7ycjzz1lf/WhatsApp%20Image%202025-09-10%20at%2010.03.09.jpeg?updatedAt=1757490654732" alt="card reader">
+      <h3>Available as seen</h3>
+      
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.40.26.jpeg" alt="card reader">
+      <h3>Available as seen</h3>
+      
+      <button class="add-to-cart">Place your order</button>
+    </div>
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.48.33 (1).jpeg" alt="card reader">
+     
+      <p>₦3500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.48.33.jpeg" alt="card reader">
+      <h3>Power bank 20000 mAh</h3>
+      <p>₦18500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.48.35.jpeg" alt="card reader">
+      
+      <p>₦6500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.48.34 (1).jpeg" alt="card reader">
+      <h3>power bank 20000mAh</h3>
+      <p>₦19000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.48.34.jpeg" alt="card reader">
+      <h3>charger</h3>
+      <p>₦5000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.48.37 (1).jpeg" alt="card reader">
+     
+      <p>₦26500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.59.37.jpeg" alt="card reader">
+      
+      <p>₦6500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.59.38.jpeg" alt="card reader">
+      
+      <p>₦19600</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.59.39.jpeg" alt="card reader">
+      <h3>Power bank</h3>
+      <p>₦19000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.48.44.jpeg" alt="card reader">
+      <h3>Extension Socket</h3>
+      <p>₦7000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.48.48 (1).jpeg" alt="card reader">
+      <h3>Game Pad</h3>
+      <p>₦22000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.48.57.jpeg" alt="card reader">
+      <h3>Power bank</h3>
+      <p>₦18500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.59.37 (1).jpeg" alt="card reader">
+      <h3>Charger</h3>
+      <p>₦5000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+
+      <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.48.41.jpeg" alt="card reader">
+      <h3>MIFI</h3>
+      <p>₦23000 each</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.48.42.jpeg" alt="card reader">
+      <h3>Router</h3>
+      <p>₦27500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.48.43.jpeg" alt="card reader">
+      <h3>powerbank 20000mAh</h3>
+      <p>₦19500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+<div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.48.38 (1).jpeg" alt="card reader">
+      <h3>Powerbank 40000mAh</h3>
+      <p>₦45000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.48.38.jpeg" alt="card reader">
+      <h3>Power bank 50000mAh</h3>
+      <p>₦65000</p>  
+      </div>
+      <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.48.39.jpeg" alt="card reader">
+      <h3>Powerbank 30000mAH</h3>
+      <p>₦26000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+  <div class="product">
+      <img src="nimage/WhatsApp Image 2025-09-10 at 10.48.40.jpeg" alt="card reader">
+      <h3>Hair clipper</h3>
+      <p>₦19000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.07.52.jpeg" alt="card reader">
+      <h3>Quality kids tablet</h3>
+      <p>DM TO ORDER</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.10.jpeg" alt="card reader">
+      <h3>fast and reliable PD charger</h3>
+      <p>₦6000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.13.jpeg" alt="card reader">
+      <h3>HP Folio 9460m core 15 500G HDD 8G RAM keyboard light finger print 14 inches</h3>
+      <p>₦195000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.14.jpeg" alt="card reader">
+      <h3>Quality rechargable HTC Hair clipper</h3>
+      <p>₦18000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.15.jpeg" alt="card reader">
+      <h3>Samsung galaxy 2020</h3>
+      <p>₦11000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.17.jpeg" alt="card reader">
+      <h3>Samsung S500 with quality sound</h3>
+      <p>₦11900</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.18.jpeg" alt="card reader">
+      <h3>Original sound Jamax max buds 7</h3>
+      <p>₦8500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.20 (1).jpeg" alt="card reader">
+      <h3>Godfrey complete micro charger</h3>
+      <p>₦1200</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.20.jpeg" alt="card reader">
+      <h3>Outdoor speaker</h3>
+      <p>₦19000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.21 (1).jpeg" alt="card reader">
+      <h3>K9 wireless microphone</h3>
+      <p>₦12500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.21 (2).jpeg" alt="card reader">
+      <h3>Joy Kaly rechargable fan</h3>
+      <p>₦21500</p>
+      <button class="add-to-cart">Add to cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.21.jpeg" alt="card reader">
+      <h3>Memory-cards</h3>
+      <p>2gb-128gb</p>
+      <button class="add-to-cart">DM TO ORDER</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.22 (1).jpeg" alt="card reader">
+      <h3>JH-2028 foldable fan with super speed</h3>
+      <p>₦16950</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.22.jpeg" alt="card reader">
+      <h3>P9 heavy bass headset</h3>
+      <p>₦9500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.23.jpeg" alt="card reader">
+      <h3>Led light desktop fan</h3>
+      <p>₦9000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.24 (1).jpeg" alt="card reader">
+      <h3>OKSO foldable rechargable fan</h3>
+      <p>₦17100</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.24.jpeg" alt="card reader">
+      
+      <h3>Original JBL JR410 Extra base headset</h3>
+      <p>₦10650</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.25 (1).jpeg" alt="card reader">
+      <h3>cafini solar lighting system</h3>
+      <p>₦29950</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.25.jpeg" alt="card reader">
+      <h3>Multifunctional solar panel system</h3>
+      <p>₦12500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.26 (1).jpeg" alt="card reader">
+      <h3>Vintage T9 rechargable clipper/h3>
+      <p>₦9500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.26 (2).jpeg" alt="card reader">
+      <h3>super fast 45w PD type-c charger</h3>
+      <p>₦5950</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.26.jpeg" alt="card reader">
+      <h3>Airtel smart TV converter</h3>
+      <p>₦31500</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.27 (1).jpeg" alt="card reader">
+      <h3>Mobile phone holder</h3>
+      <p>₦5950</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.27.jpeg" alt="card reader">
+      
+      <h3>Phone holder available in series</h3>
+      <p>₦4450-6050</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.08.28.jpeg" alt="card reader">
+      <h3>Shplus 9A 2USB smart adapter </h3>
+      <p>₦6200</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.09.08.jpeg" alt="card reader">
+      <h3 style="font-size: 15px;">Dell latitude 7820 core i5 256 SSD 8G RAM 13 inches Finger print</h3>
+      <p>₦255000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+     <div class="product">
+      <img src="mimage/WhatsApp Image 2025-09-19 at 13.10.32.jpeg" alt="card reader">
+      <h3>Hp 840 G3 core i5 256SSD 8G RAM keyboard light Finger print 14 inches</h3>
+      <p>₦260000</p>
+      <button class="add-to-cart">Add to Cart</button>
+    </div>
+    <br>
+   <footer class="copy">
+    &copy 2025 Abimbest store; All right reserved 
+   </footer>
+    </div> 
+   </section>
+<div id="popup" class="popup">
+  <p>Contact us, let us handle your next website design project?</p>
+  <div class="popup-buttons">
+    <a href="https://wa.link/oo9d6z" class="popup-contact">Contact</a>
+    <a href="https://wa.link/oo9d6z" class="popup-contact">View Portfolio</a>
+    <button id="dismiss-btn" class="popup-dismiss">Dismiss</button>
+  </div>
+</section>
+
+  <!-- Cart Drawer -->
+  <div id="cart" class="cart-drawer">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button id="close-cart" class="remove-btn">❌</button>
+    </div>
+    <ul id="cart-items"></ul>
+    <p id="cart-total">Total: ₦0</p>
+    <button id="checkout">Checkout via WhatsApp</button>
+  </div>
+  
+
+  <script>
+    let cart = [];
+    const cartItemsEl = document.getElementById("cart-items");
+    const cartTotalEl = document.getElementById("cart-total");
+    const cartDrawer = document.getElementById("cart");
+
+    // Toggle cart open/close
+    document.getElementById("cart-toggle").addEventListener("click", () => {
+      cartDrawer.classList.add("open");
+    });
+    document.getElementById("close-cart").addEventListener("click", () => {
+      cartDrawer.classList.remove("open");
+    });
+
+    // Handle add to cart
+    document.querySelectorAll(".add-to-cart").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const productEl = btn.parentElement;
+        const name = productEl.querySelector("h3").innerText;
+        const priceText = productEl.querySelector("p").innerText.replace(/[₦,]/g, "");
+        const price = parseInt(priceText);
+
+        cart.push({ name, price });
+        updateCart();
+        cartDrawer.classList.add("open"); // auto open cart when added
+      });
+    });
+
+    // Update cart
+    function updateCart() {
+      cartItemsEl.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, i) => {
+        total += item.price;
+        const li = document.createElement("li");
+        li.innerHTML = `
+          ${item.name} - ₦${item.price.toLocaleString()}
+          <button class="remove-btn" data-index="${i}">❌</button>
+        `;
+        cartItemsEl.appendChild(li);
+      });
+
+      cartTotalEl.innerText = "Total: ₦" + total.toLocaleString();
+
+      // Attach remove handlers
+      document.querySelectorAll(".remove-btn[data-index]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const index = e.target.getAttribute("data-index");
+          cart.splice(index, 1);
+          updateCart();
+        });
+      });
+    }
+
+    // Checkout via WhatsApp
+    document.getElementById("checkout").addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+
+      let message = "Hello, I want to order:\n\n";
+      let total = 0;
+
+      cart.forEach(item => {
+        message += `- ${item.name}: ₦${item.price.toLocaleString()}\n`;
+        total += item.price;
+      });
+
+      message += `\nTotal: ₦${total.toLocaleString()}`;
+
+      const phoneNumber = "2348064534951"; // change to your WhatsApp number
+      const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    });
+    // Popup notification
+window.addEventListener("load", () => {
+  const popup = document.getElementById("popup");
+  const dismissBtn = document.getElementById("dismiss-btn");
+
+  // Function to show popup
+  function showPopup() {
+    popup.style.display = "block";
+  }
+
+  // Show popup first after 3 seconds
+  setTimeout(showPopup, 3000);
+
+  // Re-show popup every 60 seconds
+  setInterval(showPopup, 30000);
+
+  // Dismiss popup
+  dismissBtn.addEventListener("click", () => {
+    popup.style.display = "none";
+  });
+});
+
+    // Category filtering
+const categoryButtons = document.querySelectorAll(".categories-nav button");
+const products = document.querySelectorAll(".product");
+
+categoryButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const category = button.getAttribute("data-category");
+
+    products.forEach(product => {
+      if (category === "all" || product.getAttribute("data-category") === category) {
+        product.style.display = "block";
+      } else {
+        product.style.display = "none";
+      }
+    });
+  });
+});
+
+  </script>
+</body>
+</html>

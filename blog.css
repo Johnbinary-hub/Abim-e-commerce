@@ -1,0 +1,119 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #111;
+  color: white;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #222;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.navbar .logo {
+  height: 50px;
+}
+.navbar nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.navbar nav a:hover,
+.navbar nav a.active {
+  color: #ff4747;
+}
+
+/* Blog Section */
+.blogwriteup {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 28px;
+}
+
+.blog-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px;
+}
+
+.blog-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #333;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 320px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.blog-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+}
+.blogimg {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.blog-card h3 {
+  margin: 10px 0;
+  font-size: 18px;
+  color: #ff4747;
+}
+.blog-card p {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+.read-more {
+  background: #ff4747;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 14px;
+}
+.read-more:hover {
+  background: #e60000;
+}
+
+/* Contact Section */
+.contact-section {
+  background: black;
+  padding: 30px;
+  text-align: center;
+}
+.contact-list {
+  list-style: none;
+  margin-top: 15px;
+}
+.contact-list li {
+  margin: 8px 0;
+}
+.contact-list a {
+  color: white;
+  text-decoration: none;
+}
+.contact-list a:hover {
+  color: #ff4747;
+}
+
+/* Footer */
+.footer {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #aaa;
+}
